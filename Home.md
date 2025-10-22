@@ -1,1 +1,3 @@
-Welcome to the proyecto-BBDD-Casa-Apuestas wiki!
+Bienvenido a la wiki del proyecto-BBDD-Casa-Apuestas!
+
+[[Modelos de Base de Datos]]
