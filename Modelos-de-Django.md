@@ -1,5 +1,3 @@
-# 🗄️ Modelos de Base de Datos
-
 ## 📋 Resumen
 Modelos Django para PostgreSQL que forman el core del sistema SportPredict.
 
