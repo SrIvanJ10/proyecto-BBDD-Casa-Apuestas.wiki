@@ -36,6 +36,11 @@ si no te funciona prueba con ``` sudo ```.
 > - [Neo4j browser](http://localhost:7474)
 
 - PostgreSQL - Puerto: 5432
+``` yml
+POSTGRES_DB: sportpredict # nombre de la base de datos
+POSTGRES_USER: sportpredict_user # usuario
+POSTGRES_PASSWORD: DiosBendito # contraseña
+```
 
 - Django - Puerto: 8000
 > - [Página principal](http://localhost:8000)
