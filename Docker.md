@@ -16,6 +16,8 @@ para parar los contenedores:
 docker-compose down
 ```
 
+para ver el estado de los contenedores
+
 ``` bash
 docker-compose ps
 
