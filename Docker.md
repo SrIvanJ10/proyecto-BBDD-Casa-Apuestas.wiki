@@ -47,7 +47,7 @@ POSTGRES_PASSWORD: DiosBendito # contraseña
 - Django - Puerto: 8000
 > - [Página administración](http://localhost:8000/admin)
 > > - **usuario:** admin
-> > - **contraseñña:** PorElPadreElHijoYElEspirituSanto
+> > - **contraseña:** PorElPadreElHijoYElEspirituSanto
 
 - React - Puerto: 3000
 > - [Página principal](http://localhost:3000)
