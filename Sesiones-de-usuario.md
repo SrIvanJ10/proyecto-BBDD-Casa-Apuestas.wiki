@@ -14,12 +14,12 @@ session_key = session_manager.create_user_session(user)
 session_data = session_manager.get_user_session(user_id)
 # user_id es la clave de un usuario en Redis, obtenida al usar la función ceate_user_session
 
-session_data = refresh_session(user)
+session_data = session_manager.refresh_session(user)
 # user es una instancia de usuario ya existente en PostgreSQL
 # Actualiza la información del usuario para Redis
 # Por tanto cada modificación de datos usuarios en PostgreSQL debe ejecutar esta función para actualizar los cambios
 
-new_value = increment_predictions_today(user_id)
+new_value = session_manager.increment_predictions_today(user_id)
 # Incrementa en 1 el contador de predicciones
 ```
 
