@@ -24,3 +24,13 @@ new_value = session_manager.increment_predictions_today(user_id)
 ```
 
 **session_key** y **sessions_data** serán los nombres para referirnos a la clave y el valor respectivamente
+
+## Uso en Django
+
+Redis es una caché, por lo que debemos reducir el acceso de datos a PostgreSQL
+
+Por ello utilizamos **user_id** en las funciones que lo permiten, porque si usaramos user, tendríamos que acceder a PostgreSQL para obtener los datos, por lo que no obtendríamos mejora al usar Redis
+
+Sin embargo, debemos evitar el uso de usuario.id, porque esto es realizar una consulta a PostgreSQL, por lo que las opciones a realizar entre backend y frontend sería una forma de almacenar en un sitio a parte ese id para así evitar el uso de PostgreSQL
+
+Luego por otra parte, las funciones que usan **user**, es que lo necesitan usar, para la de creación de usuario no hay problema, ya que esta se ejecutará solo cuando el cliente inicie sesión en la plataforma, pero la función refresh que es para actualizar datos hay que controlarla, la mejor opción sería una actualización asincrona, es decir, cada vez que el usuario haga una acción que lleve a una modificación en PostgreSQL, ejecutar refresh, pero que el cliente no tenga la posiblidad de spamear el refresh, por lo que el backend no puede crear una API para esta función, para así evitar posibles problemas.
