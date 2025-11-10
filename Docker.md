@@ -26,6 +26,12 @@ docker-compose ps
 docker ps
 ```
 
+Para reconstruir contenedores y asegurarse de que se detecten todos los nuevos cambios:
+``` bash
+docker-compose down
+docker-compose up -d --build
+```
+
 si no te funciona prueba con ``` sudo ```.
 
 # Contenedores:
