@@ -10,14 +10,14 @@ from sportpredict.db.redis import session_manager # para importar la clase encar
 session_key = session_manager.create_user_session(user)
 # Devuelve la clave de ese usuario en Redis, necesaria para obtener el valor
 
-session_data = session_manager.get_user_session(user)
+session_data = session_manager.get_user_session(user_id)
 # Devuelve los valores de ese usuario en Redis
 
 session_data = session_manager.refresh_session(user)
 # Actualiza la información del usuario para Redis
 # Por tanto cada modificación de datos usuarios en PostgreSQL debe ejecutar esta función para actualizar los cambios
 
-new_value = session_manager.increment_predictions_today(user)
+new_value = session_manager.increment_predictions_today(user_id)
 # Incrementa en 1 el contador de predicciones
 
 ### user es una instancia de usuario ya existente en PostgreSQL ###
