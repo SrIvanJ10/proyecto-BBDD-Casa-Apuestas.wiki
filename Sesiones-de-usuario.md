@@ -8,19 +8,19 @@ Para utilizarla en Django se puede usar esto:
 from sportpredict.db.redis import session_manager # para importar la clase encargada de administrar Redis
 
 session_key = session_manager.create_user_session(user)
-# user es una instancia de usuario ya existente en PostgreSQL
 # Devuelve la clave de ese usuario en Redis, necesaria para obtener el valor
 
-session_data = session_manager.get_user_session(user_id)
-# user_id es la clave de un usuario en Redis, obtenida al usar la función ceate_user_session
+session_data = session_manager.get_user_session(user)
+# Devuelve los valores de ese usuario en Redis
 
 session_data = session_manager.refresh_session(user)
-# user es una instancia de usuario ya existente en PostgreSQL
 # Actualiza la información del usuario para Redis
 # Por tanto cada modificación de datos usuarios en PostgreSQL debe ejecutar esta función para actualizar los cambios
 
-new_value = session_manager.increment_predictions_today(user_id)
+new_value = session_manager.increment_predictions_today(user)
 # Incrementa en 1 el contador de predicciones
+
+### user es una instancia de usuario ya existente en PostgreSQL ###
 ```
 
 **session_key** y **sessions_data** serán los nombres para referirnos a la clave y el valor respectivamente
